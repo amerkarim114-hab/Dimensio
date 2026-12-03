@@ -9,4 +9,5 @@ g: m/s^2</textarea><small>One line per symbol: <code>symbol: unit</code>. Units:
 const $=i=>document.getElementById(i);
 $('chk').onclick=()=>{try{const vars={};$('vars').value.split('\n').forEach(l=>{const m=l.split(':');if(m.length>=2)vars[m[0].trim()]=m.slice(1).join(':').trim()});const r=Dimensio.check($('eq').value,vars);$('res').innerHTML=r.ok?`<span class="ok">Consistent</span>: both sides are ${r.left}`:`<span class="bad">Not consistent</span>: left is ${r.left}, right is ${r.right}`}catch(e){$('res').innerHTML='<span class="bad">'+e.message+'</span>'}};
 $('cv').onclick=()=>{try{$('cres').textContent=`${$('val').value} ${$('from').value} = ${Dimensio.convert(+$('val').value,$('from').value,$('to').value)} ${$('to').value}`}catch(e){$('cres').innerHTML='<span class="bad">'+e.message+'</span>'}};
-</script></body></html>
+</script><p style="text-align:center;font-size:12px;margin:12px 0"><a href="https://eng-amer-karim.vercel.app" style="color:inherit">Eng Amer Karim</a></p>
+</body></html>
