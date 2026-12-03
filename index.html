@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dimensio | Eng Amer Karim</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:0 auto;padding:16px;background:#f6f8fb;color:#12202f}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}input,button,textarea{font-size:1rem;padding:8px;border-radius:8px;border:1px solid #bcc7d4;width:100%;box-sizing:border-box;margin:4px 0}button{background:#254ee0;color:#fff;border:0}.ok{color:#0b7a3e;font-weight:700}.bad{color:#b3261e;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}</style></head><body>
+<h1>Dimensio</h1><p>Dimensional analysis for physics. Check whether an equation is dimensionally consistent, and convert units. Offline, no dependencies. By Eng Amer Karim.</p>
+<div class="card"><h3>Check an equation</h3><input id="eq" value="T = 2*pi*sqrt(L/g)"><textarea id="vars" rows="4">T: s
+L: m
+g: m/s^2</textarea><small>One line per symbol: <code>symbol: unit</code>. Units: SI, N J W Pa Hz C V ohm F T H, prefixes k M G m u n c d.</small><button id="chk">Check</button><p id="res"></p></div>
+<div class="card"><h3>Convert</h3><div class="row"><input id="val" value="72"><input id="from" value="km/h"><input id="to" value="m/s"></div><button id="cv">Convert</button><p id="cres"></p></div>
+<script src="lib.js"></script><script>
+const $=i=>document.getElementById(i);
+$('chk').onclick=()=>{try{const vars={};$('vars').value.split('\n').forEach(l=>{const m=l.split(':');if(m.length>=2)vars[m[0].trim()]=m.slice(1).join(':').trim()});const r=Dimensio.check($('eq').value,vars);$('res').innerHTML=r.ok?`<span class="ok">Consistent</span>: both sides are ${r.left}`:`<span class="bad">Not consistent</span>: left is ${r.left}, right is ${r.right}`}catch(e){$('res').innerHTML='<span class="bad">'+e.message+'</span>'}};
+$('cv').onclick=()=>{try{$('cres').textContent=`${$('val').value} ${$('from').value} = ${Dimensio.convert(+$('val').value,$('from').value,$('to').value)} ${$('to').value}`}catch(e){$('cres').innerHTML='<span class="bad">'+e.message+'</span>'}};
+</script></body></html>
